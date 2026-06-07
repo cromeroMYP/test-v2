@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación Formativa - Física de Partículas</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- TOP DECORATION BAR -->
+  <div class="h-2 w-full bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600"></div>
+
+  <!-- MAIN HEADER / NAVIGATION -->
+  <header class="bg-white border-b border-slate-200 py-4 px-6 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="p-2 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl text-white shadow-md shadow-indigo-100">
+          <i data-lucide="zap" class="w-6 h-6 animate-pulse"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900 tracking-tight">Laboratorio de Electroestática</h1>
+          <p class="text-xs text-slate-500 flex items-center gap-1.5">
+            <span>Evaluación Formativa Científica</span>
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-800" id="db-status-badge">
+              <span class="w-1.5 h-1.5 mr-1 rounded-full bg-amber-500" id="db-status-dot"></span>
+              <span id="db-status-text">Cargando DB...</span>
+            </span>
+          </p>
+        </div>
+      </div>
+      <div id="header-actions" class="flex items-center space-x-4">
+        <button id="btn-admin-panel-trigger" class="flex items-center space-x-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i>
+          <span>Acceso Docente</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow max-w-5xl w-full mx-auto p-4 md:p-8 flex flex-col justify-center items-center">
+
+    <!-- SCREEN 1: LOGIN (ESTUDIANTE / ADMIN) -->
+    <div id="screen-auth" class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden transition-all duration-300">
+      <!-- Image/Graphics Panel inside card -->
+      <div class="bg-gradient-to-br from-indigo-600 to-purple-700 p-8 text-white text-center relative overflow-hidden">
+        <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
+        <div class="absolute -left-8 -top-8 w-24 h-24 bg-cyan-500/20 rounded-full blur-xl"></div>
+        <i data-lucide="atom" class="w-12 h-12 mx-auto mb-3 opacity-90"></i>
+        <h2 class="text-2xl font-bold tracking-tight">Evaluación de Conceptos</h2>
+        <p class="text-indigo-100 text-xs mt-1.5 max-w-xs mx-auto">Identificación, control de variables, hipótesis, análisis de errores y gráficos.</p>
+      </div>
+
+      <!-- Tab selector for Student / Teacher -->
+      <div class="flex border-b border-slate-100 bg-slate-50/50">
+        <button id="tab-student" class="flex-1 py-3 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 transition">
+          Estudiante
+        </button>
+        <button id="tab-admin" class="flex-1 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
+          Administrador
+        </button>
+      </div>
+
+      <!-- Dynamic Form Containers -->
+      <div class="p-8">
+        <!-- Student Form -->
+        <form id="form-student" class="space-y-5">
+          <div class="space-y-1.5">
+            <label for="student-name" class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Nombre(s)</label>
+            <div class="relative">
+              <i data-lucide="user" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4"></i>
+              <input type="text" id="student-name" required placeholder="Ej. Cristian" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm">
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="student-lastname" class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Apellidos</label>
+            <div class="relative">
+              <i data-lucide="users" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4"></i>
+              <input type="text" id="student-lastname" required placeholder="Ej. Romero" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm">
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold py-3 px-4 rounded-xl shadow-lg shadow-indigo-100 hover:shadow-xl hover:shadow-indigo-200 active:scale-95 transition flex items-center justify-center space-x-2">
+            <span>Iniciar Evaluación</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <!-- Admin Form (Hidden initially) -->
+        <form id="form-admin" class="hidden space-y-5">
+          <div class="space-y-1.5">
+            <label for="admin-user" class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Usuario Administrador</label>
+            <div class="relative">
+              <i data-lucide="shield" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4"></i>
+              <input type="text" id="admin-user" placeholder="Nombre completo" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm">
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="admin-pass" class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Clave de Acceso</label>
+            <div class="relative">
+              <i data-lucide="lock" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4"></i>
+              <input type="password" id="admin-pass" placeholder="••••••••" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm">
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-xl active:scale-95 transition flex items-center justify-center space-x-2">
+            <i data-lucide="unlock" class="w-4 h-4"></i>
+            <span>Ingresar Panel de Control</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+
+    <!-- SCREEN 2: EVALUATION TEST (PAGINATED & INTERACTIVE) -->
+    <div id="screen-quiz" class="hidden w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left sidebar: Progress tracker & user info -->
+      <div class="lg:col-span-4 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-2.5 py-1 rounded-full">Evaluando</span>
+          <h3 id="quiz-user-name" class="text-xl font-bold text-slate-900 mt-2">Cargando Alumno...</h3>
+          <p class="text-xs text-slate-500 mt-1">Sigue el flujo de preguntas y selecciona tu mejor opción.</p>
+        </div>
+
+        <!-- Question index mapping / interactive dots -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-xs text-slate-500">
+            <span>Progreso general</span>
+            <span id="quiz-progress-percent">0%</span>
+          </div>
+          <!-- Real micro progressbar -->
+          <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+            <div id="quiz-progressbar" class="bg-indigo-600 h-full w-0 transition-all duration-300"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-5 gap-2" id="grid-progress-dots">
+          <!-- Dot items dynamically loaded -->
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span class="flex items-center space-x-1">
+            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i>
+            <span>Almacenamiento Activo</span>
+          </span>
+          <span id="test-item-category" class="font-semibold text-slate-700">ÍTEM 1</span>
+        </div>
+      </div>
+
+      <!-- Right Panel: Question card & choices -->
+      <div class="lg:col-span-8 flex flex-col space-y-4">
+        <!-- Interactive Question Canvas -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-md p-8 relative overflow-hidden">
+          <div class="absolute top-0 right-0 p-4 text-slate-100 font-black text-8xl pointer-events-none select-none" id="watermark-q-number">
+            01
+          </div>
+          
+          <div class="relative z-10 space-y-6">
+            <div class="flex items-center space-x-2 text-indigo-600 font-semibold text-sm">
+              <span id="label-item-header" class="bg-indigo-50 px-3 py-1 rounded-lg">Identificación de Variables</span>
+              <span>•</span>
+              <span>Pregunta <span id="current-q-index-label">1</span> de 20</span>
+            </div>
+
+            <p id="question-text" class="text-slate-800 text-lg font-medium leading-relaxed">
+              Cargando enunciado de la pregunta...
+            </p>
+
+            <!-- Interactive Options -->
+            <div id="options-container" class="space-y-3 pt-4">
+              <!-- Choices generated on flight -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation triggers -->
+        <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <button id="btn-quiz-prev" class="flex items-center space-x-2 px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>Anterior</span>
+          </button>
+          
+          <span class="text-xs text-slate-400 font-medium italic">Selecciona una alternativa para avanzar</span>
+
+          <button id="btn-quiz-next" class="flex items-center space-x-2 px-5 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-xl transition shadow-md shadow-indigo-100">
+            <span id="btn-quiz-next-text">Siguiente</span>
+            <i data-lucide="chevron-right" class="w-4 h-4" id="btn-quiz-next-icon"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- SCREEN 3: TEST SUBMITTED & RESULTS -->
+    <div id="screen-results" class="hidden w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden p-8 text-center space-y-6">
+      <div class="w-24 h-24 mx-auto rounded-full bg-emerald-50 border-4 border-emerald-500 flex items-center justify-center text-emerald-500 shadow-inner">
+        <i data-lucide="award" class="w-12 h-12"></i>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">¡Evaluación Completada con Éxito!</h2>
+        <p class="text-slate-500 text-sm max-w-md mx-auto">Tus respuestas se han guardado de forma permanente en la base de datos de la nube.</p>
+        <p id="submission-status-log" class="text-xs font-semibold text-indigo-600"></p>
+      </div>
+
+      <!-- Scoreboard Display -->
+      <div class="max-w-md mx-auto grid grid-cols-2 gap-4 pt-4">
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+          <span class="text-xs text-slate-500 uppercase font-semibold">Tu Puntaje</span>
+          <p class="text-3xl font-black text-indigo-600 mt-1"><span id="result-score">0</span> / 20</p>
+        </div>
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+          <span class="text-xs text-slate-500 uppercase font-semibold">Porcentaje de Logro</span>
+          <p class="text-3xl font-black text-purple-600 mt-1"><span id="result-percentage">0%</span></p>
+        </div>
+      </div>
+
+      <div class="max-w-sm mx-auto bg-slate-50 rounded-xl p-4 border border-slate-200/50 flex items-center space-x-3 text-left">
+        <div class="p-2 bg-indigo-100 rounded-lg text-indigo-700">
+          <i data-lucide="info" class="w-5 h-5"></i>
+        </div>
+        <p class="text-xs text-slate-600 leading-normal">
+          Puedes consultar con tu docente, <strong>Cristian Romero</strong>, los comentarios de retroalimentación detallados de tus variables e hipótesis científicas.
+        </p>
+      </div>
+
+      <button id="btn-results-reset" class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm rounded-xl transition shadow-md">
+        Volver al Inicio
+      </button>
+    </div>
+
+
+    <!-- SCREEN 4: ADMIN DASHBOARD PANEL (FIRESTORE CONFIG & INSIGHTS) -->
+    <div id="screen-admin-dashboard" class="hidden w-full max-w-6xl space-y-6">
+      
+      <!-- Firestore Cloud Database Connector Panel -->
+      <div class="bg-gradient-to-r from-slate-900 to-indigo-950 p-6 rounded-2xl border border-slate-800 shadow-md text-white space-y-4">
+        <div class="flex items-center space-x-3">
+          <div class="p-2 bg-white/10 rounded-lg text-indigo-400">
+            <i data-lucide="database" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold">Configuración de Base de Datos en la Nube (Firebase Firestore)</h3>
+            <p class="text-xs text-slate-300">Configura tus credenciales para almacenar los resultados de todos los estudiantes de forma remota y sincrónica.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="space-y-1">
+            <label class="font-semibold text-slate-300">API Key</label>
+            <input type="password" id="fb-apiKey" placeholder="AIzaSy..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold text-slate-300">Project ID</label>
+            <input type="text" id="fb-projectId" placeholder="mi-proyecto-123" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold text-slate-300">App ID</label>
+            <input type="text" id="fb-appId" placeholder="1:123456:web:abcd" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <p class="text-[11px] text-indigo-200 flex items-center space-x-1">
+            <i data-lucide="info" class="w-4 h-4 flex-shrink-0"></i>
+            <span>Las llaves de Firebase son públicas y seguras de incluir. También puedes modificarlas en el código fuente de tu archivo de GitHub.</span>
+          </p>
+          <button id="btn-save-fb-config" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition flex items-center space-x-1">
+            <i data-lucide="save" class="w-3.5 h-3.5"></i>
+            <span>Conectar y Guardar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top actions Bar -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex items-center space-x-4">
+          <div class="p-3 bg-indigo-600 rounded-xl text-white">
+            <i data-lucide="bar-chart-2" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Panel Docente Realtime</h2>
+            <p class="text-xs text-slate-500 font-medium">Docente Encargado: <span class="text-indigo-600 font-bold">Cristian Romero</span></p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-3 w-full sm:w-auto">
+          <button id="btn-refresh-data" class="flex-1 sm:flex-none flex items-center justify-center space-x-1.5 px-4 py-2 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+            <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+            <span>Sincronizar Cloud</span>
+          </button>
+          <button id="btn-export-data" class="flex-1 sm:flex-none flex items-center justify-center space-x-1.5 px-4 py-2 text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl transition border border-emerald-200">
+            <i data-lucide="download-cloud" class="w-4 h-4"></i>
+            <span>Exportar CSV</span>
+          </button>
+          <button id="btn-admin-logout" class="px-4 py-2 text-sm font-semibold text-red-600 bg-red-50 hover:bg-red-100 rounded-xl transition">
+            Salir
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-500 font-semibold uppercase">Total Respuestas</span>
+            <p id="metric-total" class="text-3xl font-black text-slate-800 mt-1">0</p>
+          </div>
+          <div class="p-3 bg-blue-50 text-blue-600 rounded-xl"><i data-lucide="users" class="w-6 h-6"></i></div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-500 font-semibold uppercase">Promedio Aciertos</span>
+            <p id="metric-average" class="text-3xl font-black text-indigo-600 mt-1">0 / 20</p>
+          </div>
+          <div class="p-3 bg-indigo-50 text-indigo-600 rounded-xl"><i data-lucide="percent" class="w-6 h-6"></i></div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-500 font-semibold uppercase">Tasa de Aprobación</span>
+            <p id="metric-passrate" class="text-3xl font-black text-emerald-600 mt-1">0%</p>
+          </div>
+          <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl"><i data-lucide="check-square" class="w-6 h-6"></i></div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-500 font-semibold uppercase">Ítem más Difícil</span>
+            <p id="metric-hardest" class="text-xl font-bold text-amber-600 mt-2 truncate max-w-[180px]">Calculando...</p>
+          </div>
+          <div class="p-3 bg-amber-50 text-amber-600 rounded-xl"><i data-lucide="help-circle" class="w-6 h-6"></i></div>
+        </div>
+      </div>
+
+      <!-- Main Database Grid & Review Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Students List (Lefthand col) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-slate-200 flex justify-between items-center bg-slate-50/50">
+            <div>
+              <h3 class="font-bold text-slate-800">Evaluaciones Enviadas</h3>
+              <p class="text-xs text-slate-500">Haz clic en un alumno para auditar su test completo</p>
+            </div>
+            <div class="relative w-48">
+              <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+              <input type="text" id="admin-search" placeholder="Filtrar alumno..." class="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-100 overflow-y-auto max-h-[500px] custom-scrollbar" id="admin-student-list">
+            <!-- Render list row items here -->
+            <div class="p-8 text-center text-slate-400 text-sm">
+              <i data-lucide="database" class="w-8 h-8 mx-auto mb-2 text-slate-300 animate-bounce"></i>
+              No hay respuestas registradas aún.
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Detail inspector (Righthand col) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6" id="admin-detail-panel">
+          <div class="text-center p-8 text-slate-400" id="detail-fallback">
+            <i data-lucide="file-text" class="w-10 h-10 mx-auto mb-3 text-slate-300"></i>
+            <p class="text-sm font-medium">Selecciona un estudiante de la lista de la izquierda para ver su reporte detallado.</p>
+          </div>
+
+          <!-- Real detail panel (hidden initially) -->
+          <div id="detail-real" class="hidden space-y-6">
+            <div class="flex justify-between items-start border-b border-slate-100 pb-4">
+              <div>
+                <h4 id="detail-student-name" class="text-lg font-extrabold text-slate-900">Juan Pérez</h4>
+                <p id="detail-student-time" class="text-xs text-slate-500">Fecha: -</p>
+              </div>
+              <div class="text-right">
+                <span id="detail-score-tag" class="inline-block px-3 py-1 bg-indigo-50 text-indigo-700 font-bold rounded-lg text-sm">15 / 20</span>
+              </div>
+            </div>
+
+            <!-- Answer checklist -->
+            <div class="space-y-4">
+              <h5 class="text-xs font-bold text-slate-600 uppercase tracking-wider">Desglose de Preguntas</h5>
+              <div class="space-y-2.5 max-h-[350px] overflow-y-auto custom-scrollbar pr-1" id="detail-questions-list">
+                <!-- Each question review row goes here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- NOTIFICATION CONTAINER (CUSTOM MODAL FOR ALERTS / CONSTRAINTS) -->
+  <div id="custom-alert-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm hidden">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 max-w-sm w-full space-y-4 text-center transform scale-95 opacity-0 transition-all duration-300" id="custom-alert-card">
+      <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto" id="alert-icon-container">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <div class="space-y-1.5">
+        <h4 class="font-bold text-slate-950 text-base" id="alert-title">Atención</h4>
+        <p class="text-xs text-slate-500" id="alert-message">Ya has completado este test. Solo se permite un intento por estudiante.</p>
+      </div>
+      <button id="btn-close-alert" class="w-full py-2 bg-slate-950 hover:bg-slate-900 text-white rounded-xl text-xs font-semibold transition">
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p>&copy; 2026 Laboratorio de Física de Partículas y Campo Eléctrico.</p>
+      <div class="flex space-x-4">
+        <a href="#" class="hover:text-indigo-600 transition">Guía de Estudio</a>
+        <a href="#" class="hover:text-indigo-600 transition">Soporte Técnico</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MAIN APPLICATION CONTROLLER (JAVASCRIPT) -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import { getFirestore, doc, setDoc, getDoc, getDocs, collection } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    // 20 Questions Data Array
+    const QUESTIONS_DATA = [
+      {
+        id: 1,
+        category: "IDENTIFICACIÓN DE VARIABLES",
+        text: "Un estudiante quiere investigar cómo influye la velocidad del motor que hace posible el funcionamiento de un Van de Graaf en la cantidad de humo capturado por este. Identifica la Variable Independiente (VI) y la Variable Dependiente (VD).",
+        options: [
+          "VI: Tiempo / VD: Van de Graff.",
+          "VI: Cantidad de humo / VD: Velocidad del motor.",
+          "VI: Velocidad del motor / VD: Cantidad de humo.",
+          "VI: Van de Graaf / VD: Cantidad de humo."
+        ],
+        correctIndex: 2
+      },
+      {
+        id: 2,
+        category: "IDENTIFICACIÓN DE VARIABLES",
+        text: "En una fábrica automotriz se utiliza pintura electrostática: la carrocería del auto se conecta a una carga positiva y las partículas de pintura se lanzan con carga negativa para que se adhieran de manera uniforme. Si un ingeniero quiere evaluar cómo cambia el espesor de la capa de pintura al variar el voltaje del aplicador, ¿cuáles son las variables independientes (VI) y dependiente (VD)?",
+        options: [
+          "A) VI: Espesor de la capa de pintura / VD: Voltaje del aplicador.",
+          "B) VI: Voltaje del aplicador / VD: Espesor de la capa de pintura.",
+          "C) VI: Tipo de pintura / VD: Carga de la carrocería.",
+          "D) VI: Tiempo de aplicación / VD: Voltaje del aplicador."
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 3,
+        category: "IDENTIFICACIÓN DE VARIABLES",
+        text: "Un grupo de estudiantes frota un globo con un paño de lana y observa que el globo adquiere una fuerte carga negativa. Luego, quieren investigar si el número de frotaciones afecta la distancia máxima a la que el globo puede atraer un pequeño trozo de papel de aluminio neutro sin tocarlo. Identifica la VI y la VD de este experimento.",
+        options: [
+          "A) VI: Tipo de material del paño / VD: Distancia de atracción.",
+          "B) VI: Distancia de atracción / VD: Número de frotaciones.",
+          "C) VI: Número de frotaciones / VD: Distancia máxima de atracción.",
+          "D) VI: Carga del papel de aluminio / VD: Masa del globo."
+        ],
+        correctIndex: 2
+      },
+      {
+        id: 4,
+        category: "IDENTIFICACIÓN DE VARIABLES",
+        text: "En un experimento para entender los purificadores de aire domésticos, se hace pasar humo por un tubo que contiene una rejilla cargada eléctricamente. El humo se carga por contacto al tocar la rejilla y luego es atraído por unas placas recolectoras con carga opuesta. Si se desea investigar cómo influye el tamaño de las partículas de humo en la velocidad con la que son atrapadas por las placas, determina la VI y la VD.",
+        options: [
+          "A) VI: Velocidad de captura / VD: Tamaño de las partículas de humo.",
+          "B) VI: Voltaje de las placas / VD: Cantidad de humo total.",
+          "C) VI: Tamaño de las partículas de humo / VD: Velocidad con la que son atrapadas.",
+          "D) VI: Carga de la rejilla / VD: Temperatura del aire."
+        ],
+        correctIndex: 2
+      },
+      {
+        id: 5,
+        category: "CONTROL DE VARIABLES (AISLAMIENTO)",
+        text: "Quieres comprobar si el tamaño de un Van de Graff influye en la cantidad de partículas que puede capturar. Para que el experimento sea válido y los datos sean confiables, ¿qué variables deben mantenerse constantes (controladas) para que el experimento sea muy confiable?",
+        options: [
+          "A) El tamaño del Van de Graaff",
+          "B) La cantidad de humo capturado.",
+          "C) Solo la velocidad del motor del Van de Graaff",
+          "D) La velocidad del motor del Van de Graff y la distancia a la cual se encuentra el humo"
+        ],
+        correctIndex: 3
+      },
+      {
+        id: 6,
+        category: "CONTROL DE VARIABLES (AISLAMIENTO)",
+        text: "Un ingeniero investiga cómo influye el tipo de material del paño (lana, seda, poliéster) con el que se frota una barra de acrílico en la fuerza electrostática de atracción que esta ejerce sobre pequeños trozos de papel neutros. ¿Qué variables críticas deben controlarse estrictamente para aislar la causa física estudiada?",
+        options: [
+          "A) El tipo de material del paño utilizado.",
+          "B) La magnitud de la fuerza de atracción registrada.",
+          "C) El número exacto de frotaciones, la presión ejercida al frotar y el tamaño de los trozos de papel.",
+          "D) Solo la masa de la barra de acrílico"
+        ],
+        correctIndex: 2
+      },
+      {
+        id: 7,
+        category: "CONTROL DE VARIABLES (AISLAMIENTO)",
+        text: "En una planta automatizada de pintura automotriz, se desea probar si la polaridad de la carga de la carrocería (positiva vs. negativa) afecta la uniformidad del espesor de la pintura electrostática pulverizada (cuyas gotas salen cargadas negativamente).¿Qué variables deben permanecer constantes (controladas) en los diferentes ensayos?",
+        options: [
+          "A) La polaridad de la carga en la carrocería del automóvil.",
+          "B) La presión del aire del pulverizador, la distancia boquilla-carrocería y el tiempo total de exposición.",
+          "C) La uniformidad final medida en la capa de pintura.",
+          "D) El tipo de metal de la carrocería y la polaridad del pulverizador simultáneamente"
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 8,
+        category: "CONTROL DE VARIABLES (AISLAMIENTO)",
+        text: "Un grupo de estudiantes quiere investigar cómo afecta la humedad ambiental (baja, media, alta) al tiempo que tarda un cuerpo conductor previamente cargado por contacto en neutralizarse (perder su carga eléctrica hacia el ambiente). Para aislar correctamente el efecto de la humedad, ¿cuál de las siguientes opciones describe las variables controladas requeridas?",
+        options: [
+          "A) El tiempo de descarga del cuerpo conductor.",
+          "B) El nivel de humedad relativa del aire en la cámara de prueba.",
+          "C) La cantidad de carga eléctrica inicial del cuerpo, el material conductor del objeto y su área superficial expuesta.",
+          "D) La temperatura del aire y la velocidad del viento únicamente, dejando que cambie el material del objeto."
+        ],
+        correctIndex: 2
+      },
+      {
+        id: 9,
+        category: "PREDICCIÓN Y FORMULACIÓN DE HIPÓTESIS",
+        text: "Observas un simulador donde el tamaño de la cúpula del Van de Graaff aumenta. ¿Cuál es la hipótesis más probable sobre la cantidad de partículas que capturara?",
+        options: [
+          "A) La cantidad de partículas aumentara",
+          "B) La cantidad de partículas disminuirá",
+          "C) La cantidad de partículas se mantendrá igual",
+          "D) No se puede saber que pasara, por tanto no se puede crear una hipótesis."
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 10,
+        category: "PREDICCIÓN Y FORMULACIÓN DE HIPÓTESIS",
+        text: "En una línea de ensamblaje, se plantea incrementar significativamente la cantidad de frotaciones por minuto que un cepillo industrial aplica sobre láminas aislantes de policarbonato neutras. Si se desea formular una hipótesis sobre el efecto de este cambio en la fuerza electrostática ejercida sobre el polvo en suspensión, ¿cuál de las opciones es correcta?",
+        options: [
+          "A) A mayor cantidad de frotaciones, la fuerza electrostática sobre el polvo disminuirá linealmente.",
+          "B) A mayor cantidad de frotaciones, aumentará la transferencia de carga neta y, por ende, la fuerza electrostática de atracción sobre el polvo aumentará.",
+          "C) El número de frotaciones no alterará la magnitud de la carga, por lo que la fuerza se mantendrá constante.",
+          "D) La fuerza fluctuará caóticamente, haciendo imposible la redacción de una hipótesis comprobable."
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 11,
+        category: "PREDICCIÓN Y FORMULACIÓN DE HIPÓTESIS",
+        text: "En un taller de pintura automotriz electrostática, un operario cambia la configuración del inyector para atomizar gotas de pintura sustancialmente más pequeñas y livianas, manteniendo constante el signo y la magnitud de la carga eléctrica suministrada.¿Cuál es la hipótesis más coherente respecto a la trayectoria de estas nuevas gotas de pintura hacia la carrocería?",
+        options: [
+          "A) Las gotas pequeñas se desviarán menos y caerán directo al suelo por efectos exclusivamente gravitacionales.",
+          "B) Las gotas más livianas experimentarán una mayor aceleración y desvío hacia la carrocería, mejorando la fijación en las esquinas por la relación fuerza-masa.",
+          "C) La trayectoria será idéntica, dado que el tamaño físico del objeto no altera la aceleración dinámica provocada por un campo eléctrico.",
+          "D) Las microgotas perderán su polaridad espontáneamente antes de aproximarse al vehículo conductor."
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 12,
+        category: "PREDICCIÓN Y FORMULACIÓN DE HIPÓTESIS",
+        text: "Un camión cisterna que transporta gasolina aumenta su velocidad promedio de circulación por carretera de 60 km/h a 110 km/h en un ambiente extremadamente seco. ¿Qué hipótesis plantea correctamente el prevencionista de riesgos sobre la acumulación de carga estática por frotamiento del combustible líquido?",
+        options: [
+          "A) La tasa de acumulación de carga disminuirá drásticamente debido al viento exterior.",
+          "B) La fricción interna del combustible contra el tanque aumentará por segundo, lo que incrementará significativamente el riesgo por mayor acumulación de carga estática neta.",
+          "C) La carga neta en el chasis se neutralizará de forma espontánea al superar la velocidad límite del aire.",
+          "D) El combustible se volverá intrínsecamente conductor al aumentar la energía cinética molecular"
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 13,
+        category: "ANÁLISIS DE ERRORES EN EL MODELO",
+        text: "Estás construyendo en un sistema IA un simulador electrostático entre un paño de lana y un tubo de PVC. Al probarlo, notas que cuando frotas el paño sobre el tubo de PVC no se aprecia en el simulador que estos objetos queden cargados. ¿Qué variable o instrucción 'olvidaste' programar o incluir en tu modelo para que sea realista en la Tierra?",
+        options: [
+          "A) Indicar el tamaño de cada objeto en el sistema IA.",
+          "B) Indicar el rozamiento o resistencia del aire al sistema IA.",
+          "C) Indicar la masa de los objetos al sistema IA.",
+          "D) Indicar el método de carga por frotación (transferencia de electrones por fricción) al sistema IA."
+        ],
+        correctIndex: 3
+      },
+      {
+        id: 14,
+        category: "ANÁLISIS DE ERRORES EN EL MODELO",
+        text: "Programas una IA para simular qué pasa cuando acercas un globo inflado (cargado negativamente) a una lata de refresco de aluminio neutra que está sobre la mesa. En la pantalla del simulador, la IA muestra que el globo y la lata no hacen absolutamente nada y se quedan quietos. Sabiendo que en la realidad la lata debería rodar hacia el globo, ¿qué fenómeno físico real omitió la IA al calcular las cargas de la lata?",
+        options: [
+          "A) El método de carga por inducción (el globo repele los electrones de la lata hacia el lado lejano, dejando el lado cercano positivo, lo que causa atracción).",
+          "B) La fuerza de gravedad de la mesa sobre el aluminio.",
+          "C) El método de carga por contacto directo.",
+          "D) El cambio de color metálico de la lata al detectar electricidad."
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 15,
+        category: "ANÁLISIS DE ERRORES EN EL MODELO",
+        text: "Le pides a una IA que modele un experimento en el que dos esferas con cargas del mismo signo (+ y +) se van acercando poco a poco. Al revisar el gráfico de resultados generado por la IA, la línea muestra que a medida que la distancia es más pequeña, la fuerza de repulsión disminuye hasta llegar a cero. Al evaluar cualitativamente la Ley de Coulomb para niños de tu edad, ¿por qué el modelo de la IA es completamente erróneo?",
+        options: [
+          "A) Porque las cargas del mismo signo se atraen, no se repelen.",
+          "B) Porque según la Ley de Coulomb, a menor distancia entre las cargas, la fuerza de repulsión debe volverse mucho más intensa (fuerte), no disminuir.",
+          "C) Porque la fuerza eléctrica solo depende del tamaño de las esferas y no de la distancia.",
+          "D) Porque la IA olvidó aplicar la fuerza magnética del norte y del sur."
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 16,
+        category: "ANÁLISIS DE ERRORES EN EL MODELO",
+        text: "En un videojuego escolar desarrollado por una IA, los jugadores usan una varilla cargada positivamente para mover una pequeña esfera flotante que tiene carga negativa (-). Al jugar, notas que cuando acercas la varilla a la esfera, la esfera sale disparada hacia atrás escapando de la varilla. ¿Qué regla fundamental de las cargas eléctricas programó al revés la IA en este juego?",
+        options: [
+          "A) Programó que las cargas iguales se atraen.",
+          "B) Programó que las cargas opuestas o de distinto signo (+ y -) se repelen, cuando en la realidad deberían atraerse con fuerza.",
+          "C) Olvidó activar la masa de la varilla conductora.",
+          "D) Confundió el método de inducción con una conexión a tierra."
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 17,
+        category: "TRANSFERENCIA DE DATOS A GRÁFICOS",
+        text: "En tu simulador, obtienes una gráfica de Cantidad de partículas capturadas vs. Tiempo en funcionamiento de un Van de Graaff. La gráfica muestra una línea recta que sube diagonalmente desde el origen (0,0) del plano cartesiano. ¿Qué relación describe mejor el comportamiento de estas variables?",
+        options: [
+          "A) Inversamente proporcional: a mayor cantidad de partículas capturadas, menor tiempo de funcionamiento del Van de Graff.",
+          "B) Sin relación: la cantidad de partículas capturadas no depende del tiempo de funcionamiento del Van de Graff.",
+          "C) Directamente proporcional : la cantidad de partículas capturadas aumenta linealmente con el tiempo de funcionamiento del Van de Graff.",
+          "D) Exponencial: la cantidad de partículas capturadas aumenta al cuadrado con el tiempo de funcionamiento del Van de Graff."
+        ],
+        correctIndex: 2
+      },
+      {
+        id: 18,
+        category: "TRANSFERENCIA DE DATOS A GRÁFICOS",
+        text: "En el simulador de fuerzas eléctricas, mantienes fijas las magnitudes de dos cargas de signo opuesto. Al variar la distancia de separación entre ellas, el software genera una gráfica de Fuerza de atracción vs. Distancia . La curva obtenida es decreciente; empieza muy alta cuando la distancia es cercana a cero y se aproxima rápidamente al eje horizontal a medida que la distancia aumenta. ¿Qué relación describe mejor el comportamiento de estas variables?",
+        options: [
+          "A) Directamente proporcional: a mayor distancia de separación entre las cargas, mayor es la fuerza de atracción simulada.",
+          "B) Inversamente proporcional al cuadrado: la fuerza de atracción disminuye drásticamente a medida que aumenta la distancia, siendo muy sensible a los cambios de separación.",
+          "C) Lineal decreciente: la fuerza de atracción disminuye en una cantidad constante por cada centímetro que se alejan las cargas.",
+          "D) Sin relación: la fuerza de atracción se mantiene constante de forma independiente a la distancia configurada del simulador."
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 19,
+        category: "TRANSFERENCIA DE DATOS A GRÁFICOS",
+        text: "En un simulador de electrización por frotamiento, configuras un brazo mecánico para que frote una barra de plástico contra un paño de lana. La gráfica obtenida de Cantidad de carga neta adquirida por la barra vs. Tiempo de frotamiento muestra una curva que sube rápidamente al inicio, pero luego de unos segundos se aplana por completo, volviéndose una línea horizontal estable. ¿Qué describe mejor esta situación?",
+        options: [
+          "A) Relación lineal continua: la barra se seguirá cargando indefinidamente mientras el brazo mecánico continúe frotando.",
+          "B) Efecto de saturación: inicialmente la carga aumenta con el tiempo de frotamiento, pero llega a un límite máximo donde el material ya no puede transferir ni retener más electrones, alcanzando una carga constante.",
+          "C) Relación inversamente proporcional: a mayor tiempo de frotamiento, la barra comienza a perder la carga que había ganado originalmente.",
+          "D) Sin relación: la gráfica demuestra que el frotamiento no tiene ningún efecto en la carga de los cuerpos aislantes en el simulador."
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 20,
+        category: "TRANSFERENCIA DE DATOS A GRÁFICOS",
+        text: "En el laboratorio virtual, colocas una barra cargada positivamente (inductor) a distintas distancias de un conductor neutro aislado, sin tocarlo. El simulador mide la separación de cargas y gráfica la Cantidad de carga acumulada en el extremo cercano del conductor vs. Distancia de separación al inductor . La gráfica muestra una curva que desciende de forma curva hacia cero a medida que el inductor se aleja. ¿Qué relación describe mejor este fenómeno cualitativo?",
+        options: [
+          "A) Directamente proporcional: la inducción se vuelve más eficiente y acumula más carga a medida que alejamos el inductor.",
+          "B) Inversamente proporcional: la cantidad de carga inducida disminuye a medida que aumenta la distancia de separación, ya que la influencia del campo eléctrico del inductor se debilita.",
+          "C) Relación constante: la inducción ocurre con la misma intensidad sin importar si el inductor está cerca o lejos en el plano del simulador.",
+          "D) Relación cuadrática directa: la carga inducida aumenta exponencialmente al aumentar la distancia."
+        ],
+        correctIndex: 1
+      }
+    ];
+
+    // =========================================================================
+    // CONFIGURACIÓN DE FIREBASE (BASE DE DATOS EN LA NUBE)
+    // =========================================================================
+    // Puedes editar estas llaves aquí mismo para que tu app se conecte a Firebase 
+    // automáticamente al subirla a tu repositorio de GitHub Pages.
+    const myFirebaseConfig = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    // Database fallback and storage keys
+    const LOCAL_FALLBACK_KEY = "eval_formativa_fallback_data";
+    const FIREBASE_CONFIG_KEY = "eval_formativa_fb_config";
+
+    function getLocal() {
+      return JSON.parse(localStorage.getItem(LOCAL_FALLBACK_KEY)) || [];
+    }
+    
+    function saveLocal(data) {
+      let current = getLocal();
+      current = current.filter(item => item.id !== data.id);
+      current.push(data);
+      localStorage.setItem(LOCAL_FALLBACK_KEY, JSON.stringify(current));
+    }
+
+    function getSavedFBConfig() {
+      return JSON.parse(localStorage.getItem(FIREBASE_CONFIG_KEY)) || myFirebaseConfig;
+    }
+
+    function saveFBConfig(config) {
+      localStorage.setItem(FIREBASE_CONFIG_KEY, JSON.stringify(config));
+    }
+
+    // App globals
+    let db = null;
+    let auth = null;
+    let firebaseActive = false;
+    let appId = typeof __app_id !== 'undefined' ? __app_id : 'physics-evaluation-v1';
+
+    // UI elements mapping
+    const screenAuth = document.getElementById('screen-auth');
+    const screenQuiz = document.getElementById('screen-quiz');
+    const screenResults = document.getElementById('screen-results');
+    const screenAdmin = document.getElementById('screen-admin-dashboard');
+
+    const tabStudent = document.getElementById('tab-student');
+    const tabAdmin = document.getElementById('tab-admin');
+    const formStudent = document.getElementById('form-student');
+    const formAdmin = document.getElementById('form-admin');
+
+    const inputStudentName = document.getElementById('student-name');
+    const inputStudentLastname = document.getElementById('student-lastname');
+
+    const inputAdminUser = document.getElementById('admin-user');
+    const inputAdminPass = document.getElementById('admin-pass');
+
+    // Remote Database config inputs
+    const inputFBApiKey = document.getElementById('fb-apiKey');
+    const inputFBProjectId = document.getElementById('fb-projectId');
+    const inputFBAppId = document.getElementById('fb-appId');
+    const btnSaveFBConfig = document.getElementById('btn-save-fb-config');
+
+    // Quiz components
+    const qUserNameLabel = document.getElementById('quiz-user-name');
+    const qProgressPercent = document.getElementById('quiz-progress-percent');
+    const qProgressBar = document.getElementById('quiz-progressbar');
+    const gridProgressDots = document.getElementById('grid-progress-dots');
+    const watermarkQNum = document.getElementById('watermark-q-number');
+    const labelItemHeader = document.getElementById('label-item-header');
+    const currentQIndexLabel = document.getElementById('current-q-index-label');
+    const qText = document.getElementById('question-text');
+    const qCategoryTag = document.getElementById('test-item-category');
+    const optionsContainer = document.getElementById('options-container');
+
+    const btnPrev = document.getElementById('btn-quiz-prev');
+    const btnNext = document.getElementById('btn-quiz-next');
+    const btnNextText = document.getElementById('btn-quiz-next-text');
+    const btnNextIcon = document.getElementById('btn-quiz-next-icon');
+
+    // Results components
+    const resultScore = document.getElementById('result-score');
+    const resultPercentage = document.getElementById('result-percentage');
+    const btnReset = document.getElementById('btn-results-reset');
+    const submissionStatusLog = document.getElementById('submission-status-log');
+
+    // Notification modal components
+    const customAlert = document.getElementById('custom-alert-modal');
+    const customAlertCard = document.getElementById('custom-alert-card');
+    const alertTitle = document.getElementById('alert-title');
+    const alertMessage = document.getElementById('alert-message');
+    const alertIconContainer = document.getElementById('alert-icon-container');
+    const btnCloseAlert = document.getElementById('btn-close-alert');
+
+    // Admin board components
+    const btnRefresh = document.getElementById('btn-refresh-data');
+    const btnExport = document.getElementById('btn-export-data');
+    const btnLogout = document.getElementById('btn-admin-logout');
+    const btnDocentePanelTrigger = document.getElementById('btn-admin-panel-trigger');
+    const adminSearch = document.getElementById('admin-search');
+    const adminStudentList = document.getElementById('admin-student-list');
+    const detailFallback = document.getElementById('detail-fallback');
+    const detailReal = document.getElementById('detail-real');
+    const detailStudentName = document.getElementById('detail-student-name');
+    const detailStudentTime = document.getElementById('detail-student-time');
+    const detailScoreTag = document.getElementById('detail-score-tag');
+    const detailQuestionsList = document.getElementById('detail-questions-list');
+
+    // Quick Stats Cards
+    const metricTotal = document.getElementById('metric-total');
+    const metricAverage = document.getElementById('metric-average');
+    const metricPassrate = document.getElementById('metric-passrate');
+    const metricHardest = document.getElementById('metric-hardest');
+
+    // App state
+    let activeUserFullName = "";
+    let activeUserAnswers = {};
+    let currentQuestionIndex = 0;
+    let allSubmissions = [];
+
+    // Alert helpers
+    const showAlert = (title, message, isError = true) => {
+      alertTitle.textContent = title;
+      alertMessage.textContent = message;
+      if (isError) {
+        alertIconContainer.className = "w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto";
+        alertIconContainer.innerHTML = '<i data-lucide="alert-triangle" class="w-6 h-6"></i>';
+      } else {
+        alertIconContainer.className = "w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto";
+        alertIconContainer.innerHTML = '<i data-lucide="check-circle" class="w-6 h-6"></i>';
+      }
+      lucide.createIcons();
+      customAlert.classList.remove('hidden');
+      setTimeout(() => {
+        customAlertCard.classList.remove('scale-95', 'opacity-0');
+      }, 50);
+    };
+
+    const hideAlert = () => {
+      customAlertCard.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        customAlert.classList.add('hidden');
+      }, 300);
+    };
+
+    btnCloseAlert.addEventListener('click', hideAlert);
+
+    // Dynamic Database Status Indicators
+    function updateDBStatusUI(connected, text) {
+      const dot = document.getElementById('db-status-dot');
+      const label = document.getElementById('db-status-text');
+      const badge = document.getElementById('db-status-badge');
+
+      if (connected) {
+        dot.className = "w-1.5 h-1.5 mr-1 rounded-full bg-emerald-500";
+        label.textContent = text || "Conectado a Cloud Firestore";
+        badge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+        firebaseActive = true;
+      } else {
+        dot.className = "w-1.5 h-1.5 mr-1 rounded-full bg-rose-500 animate-pulse";
+        label.textContent = text || "Modo Fuera de Línea";
+        badge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-rose-50 text-rose-800 border border-rose-200";
+        firebaseActive = false;
+      }
+    }
+
+    // Initialize Database System
+    async function initFirebaseSystem() {
+      let config = null;
+
+      // Sandbox env support prioritizes injected variables
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          config = JSON.parse(__firebase_config);
+        } catch (e) {
+          console.error("No se pudo parsear __firebase_config global:", e);
+        }
+      }
+
+      // Check manually entered parameters
+      if (!config) {
+        const saved = getSavedFBConfig();
+        if (saved && saved.apiKey && saved.projectId) {
+          config = {
+            apiKey: saved.apiKey,
+            authDomain: `${saved.projectId}.firebaseapp.com`,
+            projectId: saved.projectId,
+            storageBucket: `${saved.projectId}.appspot.com`,
+            appId: saved.appId || ""
+          };
+        }
+      }
+
+      if (config && config.apiKey) {
+        try {
+          updateDBStatusUI(false, "Iniciando servicio...");
+          const app = initializeApp(config);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          // Auth Before Queries (RULE 3)
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          updateDBStatusUI(true, "Base de Datos en Línea (Firestore)");
+          console.log("Firestore conectado exitosamente con el App ID:", appId);
+        } catch (err) {
+          console.error("Fallo al conectar a Firebase de forma activa:", err);
+          updateDBStatusUI(false, "Error de Credenciales");
+        }
+      } else {
+        updateDBStatusUI(false, "Configuración Remota Faltante");
+      }
+    }
+
+    // Initial load
+    window.onload = async () => {
+      lucide.createIcons();
+      
+      // Cargar configuraciones guardadas de Firebase a las cajas de texto de Admin
+      const fbConfig = getSavedFBConfig();
+      inputFBApiKey.value = fbConfig.apiKey || "";
+      inputFBProjectId.value = fbConfig.projectId || "";
+      inputFBAppId.value = fbConfig.appId || "";
+
+      await initFirebaseSystem();
+    };
+
+    // Save dynamic Firebase configuration
+    btnSaveFBConfig.addEventListener('click', async () => {
+      const config = {
+        apiKey: inputFBApiKey.value.trim(),
+        projectId: inputFBProjectId.value.trim(),
+        appId: inputFBAppId.value.trim()
+      };
+
+      saveFBConfig(config);
+      showAlert("Credenciales Guardadas", "Reconectando con la base de datos de Firebase...", false);
+      await initFirebaseSystem();
+    });
+
+    // Tab view selectors
+    tabStudent.addEventListener('click', () => {
+      tabStudent.className = "flex-1 py-3 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 transition";
+      tabAdmin.className = "flex-1 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition";
+      formStudent.classList.remove('hidden');
+      formAdmin.classList.add('hidden');
+    });
+
+    tabAdmin.addEventListener('click', () => {
+      tabAdmin.className = "flex-1 py-3 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 transition";
+      tabStudent.className = "flex-1 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition";
+      formAdmin.classList.remove('hidden');
+      formStudent.classList.add('hidden');
+    });
+
+    // Student Authentication & Attempt Checker (RULE 1 & 3)
+    formStudent.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rawName = inputStudentName.value.trim();
+      const rawLastname = inputStudentLastname.value.trim();
+      if (!rawName || !rawLastname) {
+        showAlert("Campos Requeridos", "Por favor introduce tu nombre y apellido completos para iniciar.");
+        return;
+      }
+
+      activeUserFullName = `${rawName} ${rawLastname}`;
+      const uniqueStudentId = activeUserFullName.toLowerCase().replace(/[^a-z0-9]/g, "_");
+
+      // Primero, verificar duplicados en el almacenamiento local
+      let alreadySubmitted = getLocal().some(r => r.id === uniqueStudentId);
+
+      // Si Firebase está activo, verificar en la nube (RULE 1 & 3)
+      if (!alreadySubmitted && firebaseActive && db && auth.currentUser) {
+        try {
+          // RULE 1: Ruta estricta de documentos
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'evaluations', uniqueStudentId);
+          const snap = await getDoc(docRef);
+          if (snap.exists()) {
+            alreadySubmitted = true;
+          }
+        } catch (err) {
+          console.warn("Error al consultar duplicado remoto, procediendo con estado local:", err);
+        }
+      }
+
+      if (alreadySubmitted) {
+        showAlert("Evaluación Ya Completada", `Estimado(a) ${activeUserFullName}, nuestro sistema registra que ya has completado este test. Solo se permite un intento por estudiante.`);
+        return;
+      }
+
+      // Iniciar el test
+      activeUserAnswers = {};
+      currentQuestionIndex = 0;
+      qUserNameLabel.textContent = activeUserFullName;
+      screenAuth.classList.add('hidden');
+      screenQuiz.classList.remove('hidden');
+      renderQuizProgress();
+      renderQuestion();
+    });
+
+    // Admin login verification
+    formAdmin.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = inputAdminUser.value.trim().toLowerCase();
+      const password = inputAdminPass.value.trim();
+
+      if (username === "cristian romero" && password === "cromero2026") {
+        activeUserFullName = "Docente Cristian Romero";
+        screenAuth.classList.add('hidden');
+        screenAdmin.classList.remove('hidden');
+        showAlert("Acceso Docente Autorizado", "Bienvenido Profesor Cristian Romero.", false);
+        fetchCloudSubmissions();
+      } else {
+        showAlert("Credenciales de Administrador Incorrectas", "La clave de acceso o usuario de docente ingresados son erróneos.");
+      }
+    });
+
+    btnDocentePanelTrigger.addEventListener('click', () => {
+      screenAuth.classList.remove('hidden');
+      screenQuiz.classList.add('hidden');
+      screenResults.classList.add('hidden');
+      screenAdmin.classList.add('hidden');
+      tabAdmin.click();
+    });
+
+    // Quiz dynamic trackers and dots
+    function renderQuizProgress() {
+      const progressPercent = Math.round((Object.keys(activeUserAnswers).length / QUESTIONS_DATA.length) * 100);
+      qProgressPercent.textContent = `${progressPercent}%`;
+      qProgressBar.style.width = `${progressPercent}%`;
+
+      gridProgressDots.innerHTML = "";
+      for (let i = 0; i < QUESTIONS_DATA.length; i++) {
+        const dot = document.createElement('button');
+        dot.className = `w-8 h-8 rounded-lg text-xs font-bold transition flex items-center justify-center border-2 ${
+          currentQuestionIndex === i 
+            ? "border-indigo-600 bg-indigo-50 text-indigo-700 ring-2 ring-indigo-200" 
+            : activeUserAnswers[i] !== undefined 
+              ? "border-emerald-500 bg-emerald-50 text-emerald-700" 
+              : "border-slate-200 bg-slate-50 text-slate-400"
+        }`;
+        dot.textContent = i + 1;
+        dot.addEventListener('click', () => {
+          currentQuestionIndex = i;
+          renderQuestion();
+          renderQuizProgress();
+        });
+        gridProgressDots.appendChild(dot);
+      }
+    }
+
+    // Individual Question Rendering
+    function renderQuestion() {
+      const q = QUESTIONS_DATA[currentQuestionIndex];
+      watermarkQNum.textContent = String(q.id).padStart(2, '0');
+      labelItemHeader.textContent = q.category;
+      currentQIndexLabel.textContent = q.id;
+      qText.textContent = q.text;
+      qCategoryTag.textContent = `ÍTEM ${getCategoryNum(q.category)}`;
+
+      optionsContainer.innerHTML = "";
+      q.options.forEach((opt, index) => {
+        const isSelected = activeUserAnswers[currentQuestionIndex] === index;
+        const optButton = document.createElement('button');
+        optButton.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-start space-x-3 group ${
+          isSelected 
+            ? "border-indigo-600 bg-indigo-50/50 shadow-sm" 
+            : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+        }`;
+
+        const checkIcon = isSelected 
+          ? '<div class="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>'
+          : '<div class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:border-slate-400"></div>';
+
+        optButton.innerHTML = `
+          ${checkIcon}
+          <span class="text-sm font-medium ${isSelected ? 'text-indigo-950 font-semibold' : 'text-slate-700'}">${opt}</span>
+        `;
+
+        optButton.addEventListener('click', () => {
+          activeUserAnswers[currentQuestionIndex] = index;
+          renderQuestion();
+          renderQuizProgress();
+        });
+
+        optionsContainer.appendChild(optButton);
+      });
+
+      if (currentQuestionIndex === 0) {
+        btnPrev.classList.add('opacity-50', 'pointer-events-none');
+      } else {
+        btnPrev.classList.remove('opacity-50', 'pointer-events-none');
+      }
+
+      if (currentQuestionIndex === QUESTIONS_DATA.length - 1) {
+        btnNextText.textContent = "Finalizar";
+        btnNextIcon.setAttribute('data-lucide', 'check-all');
+      } else {
+        btnNextText.textContent = "Siguiente";
+        btnNextIcon.setAttribute('data-lucide', 'chevron-right');
+      }
+
+      lucide.createIcons();
+    }
+
+    function getCategoryNum(cat) {
+      if (cat.includes("IDENTIFICACIÓN")) return "1";
+      if (cat.includes("CONTROL")) return "2";
+      if (cat.includes("PREDICCIÓN")) return "3";
+      if (cat.includes("ANÁLISIS")) return "4";
+      return "5";
+    }
+
+    btnPrev.addEventListener('click', () => {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion();
+        renderQuizProgress();
+      }
+    });
+
+    btnNext.addEventListener('click', async () => {
+      if (activeUserAnswers[currentQuestionIndex] === undefined) {
+        showAlert("Selección Requerida", "Debes seleccionar una respuesta para continuar con la evaluación.");
+        return;
+      }
+
+      if (currentQuestionIndex < QUESTIONS_DATA.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+        renderQuizProgress();
+      } else {
+        await submitEvaluation();
+      }
+    });
+
+    // Send final student evaluation payload to Cloud Database (RULE 1 & 3)
+    async function submitEvaluation() {
+      let correctCount = 0;
+      QUESTIONS_DATA.forEach((q, idx) => {
+        if (activeUserAnswers[idx] === q.correctIndex) {
+          correctCount++;
+        }
+      });
+
+      const pct = Math.round((correctCount / QUESTIONS_DATA.length) * 100);
+      const uniqueStudentId = activeUserFullName.toLowerCase().replace(/[^a-z0-9]/g, "_");
+
+      const payload = {
+        id: uniqueStudentId,
+        studentName: activeUserFullName,
+        answers: activeUserAnswers,
+        score: correctCount,
+        maxScore: QUESTIONS_DATA.length,
+        percentage: pct,
+        timestamp: new Date().toISOString()
+      };
+
+      // 1. Siempre guardar en memoria interna como respaldo
+      saveLocal(payload);
+
+      // 2. Intentar guardar en Firestore Cloud Database
+      submissionStatusLog.innerHTML = `<span class="text-slate-500 animate-pulse">Guardando resultados en la nube...</span>`;
+      
+      if (firebaseActive && db && auth.currentUser) {
+        try {
+          // RULE 1: Ruta de colección estricta obligatoria
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'evaluations', uniqueStudentId);
+          await setDoc(docRef, payload);
+          submissionStatusLog.innerHTML = `<span class="text-emerald-600 flex items-center justify-center gap-1.5"><i data-lucide="cloud-check" class="w-4.5 h-4.5"></i> Sincronizado en la Nube con Éxito</span>`;
+        } catch (err) {
+          console.error("Fallo al guardar directamente en Firestore:", err);
+          submissionStatusLog.innerHTML = `<span class="text-rose-500 flex items-center justify-center gap-1.5"><i data-lucide="alert-circle" class="w-4.5 h-4.5"></i> Guardado Localmente (Error de Conexión Remota)</span>`;
+        }
+      } else {
+        submissionStatusLog.innerHTML = `<span class="text-amber-600">Guardado Localmente (Servicio de Base de Datos sin Configurar)</span>`;
+      }
+
+      resultScore.textContent = correctCount;
+      resultPercentage.textContent = `${pct}%`;
+
+      screenQuiz.classList.add('hidden');
+      screenResults.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    btnReset.addEventListener('click', () => {
+      inputStudentName.value = "";
+      inputStudentLastname.value = "";
+      activeUserAnswers = {};
+      currentQuestionIndex = 0;
+      screenResults.classList.add('hidden');
+      screenAuth.classList.remove('hidden');
+      tabStudent.click();
+    });
+
+    // Admin: Fetch all records (No complex query filters allowed - RULE 2)
+    async function fetchCloudSubmissions() {
+      allSubmissions = [];
+
+      // 1. Recuperar datos locales de esta máquina
+      getLocal().forEach(item => {
+        allSubmissions.push(item);
+      });
+
+      // 2. Recuperar todos los registros de la colección de Firestore
+      if (firebaseActive && db && auth.currentUser) {
+        try {
+          updateDBStatusUI(true, "Descargando datos...");
+          
+          // RULE 1 & 2: Recuperación lineal de toda la colección sin filtros complejos
+          const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'evaluations');
+          const snap = await getDocs(colRef);
+          
+          snap.forEach(docSnap => {
+            const remoteData = docSnap.data();
+            // Evitar duplicación, dar prioridad a los datos de la nube
+            allSubmissions = allSubmissions.filter(s => s.id !== remoteData.id);
+            allSubmissions.push(remoteData);
+          });
+
+          updateDBStatusUI(true, "Base de Datos en Línea (Firestore)");
+        } catch (err) {
+          console.error("Fallo de descarga de respuestas remotas:", err);
+          updateDBStatusUI(false, "Sincronización Fallida");
+          showAlert("Error de Sincronización", "No se pudieron recuperar las respuestas en la nube de Firebase. Mostrando respaldos de este navegador.");
+        }
+      }
+
+      renderAdminDashboard();
+    }
+
+    // Dynamic stats and metrics inside Admin Portal
+    function renderAdminDashboard() {
+      const searchVal = adminSearch.value.trim().toLowerCase();
+      
+      // Filtrado por búsqueda ejecutado en la memoria de JavaScript (RULE 2)
+      const filtered = allSubmissions.filter(s => s.studentName.toLowerCase().includes(searchVal));
+
+      const total = allSubmissions.length;
+      let sumPct = 0;
+      let approvedCount = 0;
+      let qErrorCounts = Array(QUESTIONS_DATA.length).fill(0);
+
+      allSubmissions.forEach(sub => {
+        sumPct += sub.percentage;
+        if (sub.percentage >= 60) approvedCount++;
+        
+        QUESTIONS_DATA.forEach((q, idx) => {
+          if (sub.answers[idx] !== q.correctIndex) {
+            qErrorCounts[idx]++;
+          }
+        });
+      });
+
+      const averageScore = total > 0 ? (allSubmissions.reduce((acc, curr) => acc + curr.score, 0) / total).toFixed(1) : 0;
+      const passRate = total > 0 ? Math.round((approvedCount / total) * 100) : 0;
+
+      let maxErrors = -1;
+      let hardestIndex = -1;
+      qErrorCounts.forEach((errors, idx) => {
+        if (errors > maxErrors) {
+          maxErrors = errors;
+          hardestIndex = idx;
+        }
+      });
+
+      // Update Metric Cards
+      metricTotal.textContent = total;
+      metricAverage.textContent = `${averageScore} / 20`;
+      metricPassrate.textContent = `${passRate}%`;
+      metricHardest.textContent = hardestIndex !== -1 && total > 0 
+        ? `Pregunta ${hardestIndex + 1} (${maxErrors} errs)` 
+        : "Ninguno";
+
+      // Render Table Lists
+      adminStudentList.innerHTML = "";
+      if (filtered.length === 0) {
+        adminStudentList.innerHTML = `
+          <div class="p-8 text-center text-slate-400 text-sm">
+            Ninguna evaluación coincide con la búsqueda.
+          </div>
+        `;
+        return;
+      }
+
+      // Mostrar todos los registros, ordenados por tiempo descendente en JS
+      filtered.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+      filtered.forEach(studentSub => {
+        const row = document.createElement('button');
+        row.className = "w-full text-left p-4 hover:bg-slate-50 transition flex items-center justify-between border-b border-slate-100";
+        const dateFormatted = new Date(studentSub.timestamp).toLocaleDateString('es-CL', {
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        row.innerHTML = `
+          <div class="flex items-center space-x-3">
+            <div class="w-9 h-9 rounded-full bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold uppercase text-xs border border-indigo-100">
+              ${studentSub.studentName.slice(0, 2)}
+            </div>
+            <div>
+              <p class="text-sm font-bold text-slate-900">${studentSub.studentName}</p>
+              <p class="text-[10px] text-slate-400">${dateFormatted}</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="px-2.5 py-1 text-xs font-bold rounded-lg ${
+              studentSub.percentage >= 60 
+                ? "bg-emerald-50 text-emerald-700 border border-emerald-100" 
+                : "bg-red-50 text-red-700 border border-red-100"
+            }">${studentSub.score} / 20</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </div>
+        `;
+
+        row.addEventListener('click', () => {
+          showStudentDetail(studentSub);
+        });
+
+        adminStudentList.appendChild(row);
+      });
+
+      lucide.createIcons();
+    }
+
+    // Inspect individual test result detail row
+    function showStudentDetail(submission) {
+      detailFallback.classList.add('hidden');
+      detailReal.classList.remove('hidden');
+
+      detailStudentName.textContent = submission.studentName;
+      detailStudentTime.textContent = `Fecha: ${new Date(submission.timestamp).toLocaleString('es-CL')}`;
+      detailScoreTag.textContent = `${submission.score} / 20 Correctas (${submission.percentage}%)`;
+
+      detailQuestionsList.innerHTML = "";
+      QUESTIONS_DATA.forEach((q, idx) => {
+        const studentSelected = submission.answers[idx];
+        const isCorrect = studentSelected === q.correctIndex;
+
+        const container = document.createElement('div');
+        container.className = `p-3.5 rounded-xl border-l-4 text-xs ${
+          isCorrect 
+            ? "bg-emerald-50/50 border-emerald-500 text-slate-800" 
+            : "bg-red-50/50 border-red-500 text-slate-800"
+        } space-y-1.5`;
+
+        container.innerHTML = `
+          <div class="flex justify-between items-center font-bold">
+            <span class="text-slate-600">PREGUNTA ${q.id} (${q.category})</span>
+            <span class="${isCorrect ? 'text-emerald-700' : 'text-red-700'}">${isCorrect ? 'Correcta' : 'Incorrecta'}</span>
+          </div>
+          <p class="font-medium text-slate-800">${q.text}</p>
+          <div class="grid grid-cols-1 gap-1 pt-1.5 font-mono text-[10px]">
+            <div class="p-1.5 rounded bg-white border border-slate-200">
+              <span class="font-bold text-slate-500">Respondido:</span> ${q.options[studentSelected] || 'No Respondido'}
+            </div>
+            ${!isCorrect ? `
+              <div class="p-1.5 rounded bg-white border border-emerald-200 text-emerald-950">
+                <span class="font-bold text-emerald-600">Correcta:</span> ${q.options[q.correctIndex]}
+              </div>
+            ` : ''}
+          </div>
+        `;
+        detailQuestionsList.appendChild(container);
+      });
+    }
+
+    // Force synchronize button click
+    btnRefresh.addEventListener('click', () => {
+      fetchCloudSubmissions();
+    });
+
+    // Realtime search keystrokes filtering
+    adminSearch.addEventListener('input', () => {
+      renderAdminDashboard();
+    });
+
+    // Export submissions database records to clean CSV file structure
+    btnExport.addEventListener('click', () => {
+      if (allSubmissions.length === 0) {
+        showAlert("Sin Datos", "No hay respuestas disponibles para exportar en este momento.");
+        return;
+      }
+
+      let csvContent = "data:text/csv;charset=utf-8,";
+      csvContent += "ID,Estudiante,PuntajeObtenido,PuntajeMaximo,PorcentajeLogro,FechaYHora\n";
+
+      allSubmissions.forEach(sub => {
+        csvContent += `"${sub.id}","${sub.studentName}",${sub.score},${sub.maxScore},"${sub.percentage}%","${sub.timestamp}"\n`;
+      });
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "reporte_formativa_electroestatica.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+
+    // Admin Logout and restore screen
+    btnLogout.addEventListener('click', () => {
+      activeUserFullName = "";
+      screenAdmin.classList.add('hidden');
+      screenAuth.classList.remove('hidden');
+      tabStudent.click();
+      inputAdminUser.value = "";
+      inputAdminPass.value = "";
+      showAlert("Sesión Cerrada", "Has salido del panel de control de docente de forma segura.", false);
+    });
+
+  </script>
+</body>
+</html>
